@@ -1,0 +1,12 @@
+# Link checking rules for witty-terminal/.github documentation.
+exclude = [
+  '^https://witty-terminal\.github\.io/.*$',
+]
+
+timeout = 30
+max_retries = 5
+retry_wait_time = 10
+
+[hosts."github.com"]
+concurrency = 1
+request_interval = "1s"

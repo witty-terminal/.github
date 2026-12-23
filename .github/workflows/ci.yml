@@ -1,0 +1,89 @@
+name: CI
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  standards:
+    name: Organization Standards & Action Pinning
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Verify required community files and templates
+        run: |
+          set -euo pipefail
+          required=(
+            profile/README.md
+            SECURITY.md
+            CONTRIBUTING.md
+            CODE_OF_CONDUCT.md
+            SUPPORT.md
+            GOVERNANCE.md
+            ENGINEERING_STANDARDS.md
+            .editorconfig
+            .mega-linter.yml
+            .github/PULL_REQUEST_TEMPLATE.md
+            .github/ISSUE_TEMPLATE/bug_report.yml
+            .github/ISSUE_TEMPLATE/feature_request.yml
+          )
+          for path in "${required[@]}"; do
+            test -s "$path" || { echo "::error::Missing or empty required file: $path"; exit 1; }
+          done
+
+      - name: Verify 40-char Action SHA pinning, YAML syntax, and zero em-dashes
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          import yaml
+          from pathlib import Path
+
+          any_re = re.compile(r"uses:\s*([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/.+)?)@([^\s#]+)")
+          unpinned = []
+          for wf in sorted(Path(".github/workflows").glob("*.y*ml")):
+              text = wf.read_text(encoding="utf-8")
+              yaml.safe_load(text)
+              for action, ref in any_re.findall(text):
+                  if not re.fullmatch(r"[0-9a-f]{40}", ref):
+                      unpinned.append(f"{wf.name}: {action}@{ref}")
+          if unpinned:
+              raise SystemExit("Unpinned actions found:\n" + "\n".join(unpinned))
+
+          for tmpl in sorted(Path(".github/ISSUE_TEMPLATE").glob("*.y*ml")):
+              data = yaml.safe_load(tmpl.read_text(encoding="utf-8"))
+              if not isinstance(data, dict) or not data.get("name") or not data.get("body"):
+                  raise SystemExit(f"Invalid issue template: {tmpl}")
+
+          em_dash_hits = []
+          for path in sorted(Path(".").rglob("*")):
+              if not path.is_file() or ".git" in path.parts:
+                  continue
+              try:
+                  content = path.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              if "\u2014" in content:
+                  em_dash_hits.append(str(path))
+          if em_dash_hits:
+              raise SystemExit("Em-dash found in:\n" + "\n".join(em_dash_hits))
+
+          print("All checks passed: required files, 40-char SHAs, YAML templates, zero em-dashes.")
+          PY
