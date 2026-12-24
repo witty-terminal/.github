@@ -20,6 +20,9 @@
     <a href="https://github.com/witty-terminal/aur-package/actions/workflows/ci.yml">
       <img src="https://img.shields.io/github/actions/workflow/status/witty-terminal/aur-package/ci.yml?branch=main&style=flat&logo=github&label=aur-package" alt="aur-package CI">
     </a>
+    <a href="https://github.com/witty-terminal/benchmarks/actions/workflows/ci.yml">
+      <img src="https://img.shields.io/github/actions/workflow/status/witty-terminal/benchmarks/ci.yml?branch=main&style=flat&logo=github&label=benchmarks" alt="benchmarks CI">
+    </a>
     <a href="https://github.com/witty-terminal/.github/actions/workflows/ci.yml">
       <img src="https://img.shields.io/github/actions/workflow/status/witty-terminal/.github/ci.yml?branch=main&style=flat&logo=github&label=.github" alt=".github CI">
     </a>
@@ -76,6 +79,36 @@
 - **Configuration and CLI:** Ghostty-compatible config (`$XDG_CONFIG_HOME/witty/config.witty`
   and themes), `+validate-config`, `+list-themes`, `+list-fonts`, `+list-keybinds`, `+show-face`,
   and shell integration for Bash, Zsh, Fish, Elvish, and Nushell.
+
+## Measured Highlights
+
+Reproducible measurements from
+[`witty-terminal/benchmarks`](https://github.com/witty-terminal/benchmarks)
+([`BENCHMARKS.md`](https://github.com/witty-terminal/benchmarks/blob/main/BENCHMARKS.md),
+[CI run `51472287334`](https://github.com/witty-terminal/benchmarks/actions/runs/51472287334))
+evaluating `witty` (`feat/production-witty` @ `d4baed9`) against Ghostty 1.4.0, Kitty (0.45.0 on
+Linux, 0.51.1 on macOS), and Alacritty 0.16.1 (Linux):
+
+| Platform & Scope | Metric | Witty | Ghostty | Kitty | Alacritty |
+|---|---|---:|---:|---:|---:|
+| **Linux** (`ubuntu-26.04`, Xvfb + `llvmpipe`) | Warm startup p50 (ms, n=10) | **118.888** | 372.531 | 804.960 | **73.387** |
+| **Linux** (`ubuntu-26.04`, Xvfb + `llvmpipe`) | Cold startup p50 (ms) | 493.120 | 1393.593 | 1133.437 | **263.692** |
+| **Linux** (`ubuntu-26.04`, Xvfb + `llvmpipe`) | Post-100k RSS / delta (MiB) | **239.660** (+30.184) | 277.680 (+21.145) | 565.613 (+374.160) | 423.379 (+289.508) |
+| **Linux** (`ubuntu-26.04`, Xvfb + `llvmpipe`) | Live-PTY `dense_ascii` (MiB/s) | 26.489 | **97.974** | 26.755 | 28.134 |
+| **Linux** (`ubuntu-26.04`) | Installed prefix size (MiB) | 28.46 | 33.77 | 33.06 | **8.40** |
+| **macOS** (`macos-15`, `arm64`) | Installed bundle size (MiB) | **33.92** | 64.18 | 245.26 | n/a |
+| **macOS** (`macos-15`, `arm64`) | `witty-bench` `terminal-stream:dense_ascii` | **189.394 MiB/s** | n/a | n/a | n/a |
+
+- **Linux scope note:** Live-PTY and startup tests on `ubuntu-26.04` run under Xvfb with Mesa
+  `llvmpipe` software OpenGL; GPU rasterization figures are software-emulated and are never
+  averaged with macOS. Internal `witty-bench` `terminal-stream:dense_ascii` on Linux reached
+  `296.011 MiB/s` (`67.565 ms` p50).
+- **macOS scope note:** Headless `macos-15` CI runners lack WindowServer/NSGL, so live GUI startup,
+  PTY throughput, and memory runs were skipped (`witty` and `ghostty` timed out at 30.0s, `kitty`
+  failed NSGL pixel format init, and `alacritty` cask is disabled on Homebrew). Artifact sizes and
+  `witty-bench` microbenchmarks (`terminal-stream:dense_ascii` `189.394 MiB/s`,
+  `terminal-parser:dense_ascii` `60.495 MiB/s`, `terminal-stream:sgr_color_flood` `37.066 MiB/s`,
+  `codepoint-width:simd` `67.727 MiB/s`) ran directly on `macos-15`.
 
 ## Ecosystem Repositories
 
