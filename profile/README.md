@@ -4,11 +4,11 @@
     <strong>A fast, feature-rich, cross-platform terminal emulator written in V.</strong>
   </p>
   <p>
-    A translated fork of <a href="https://ghostty.org/">Ghostty</a> written in
-    <a href="https://vlang.io"><strong>V</strong></a>, targeting native GPU rendering
-    (<strong>Metal</strong> on macOS, <strong>OpenGL 4.3</strong> on Linux and Windows),
-    SIMD-accelerated VT parsing, drop-in Ghostty configuration compatibility, and
-    cross-platform distribution.
+    An independent, native GPU-accelerated terminal emulator built in
+    <a href="https://vlang.io"><strong>V</strong></a>, targeting
+    <strong>Metal</strong> on macOS and <strong>OpenGL 4.3</strong> on Linux and Windows,
+    with FastC incremental builds, SIMD-accelerated VT parsing, optional Ghostty config
+    compatibility, signed releases, and cross-platform distribution.
   </p>
   <p>
     <a href="https://github.com/witty-terminal/witty/actions/workflows/ci.yml">
@@ -128,3 +128,5 @@ Linux, 0.51.1 on macOS), and Alacritty 0.16.1 (Linux):
   [Governance](../GOVERNANCE.md) · [Contributing](../CONTRIBUTING.md)
 - **Community and Security:** [Security Policy](../SECURITY.md) ·
   [Code of Conduct](../CODE_OF_CONDUCT.md) · [Support](../SUPPORT.md)
+- **License and Attribution:** MIT License. Independent V project (includes early MIT-licensed
+  origins from [Ghostty](https://ghostty.org/)).
