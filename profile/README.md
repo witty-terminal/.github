@@ -52,7 +52,7 @@
 
 ## Install
 
-- **Homebrew (macOS Apple Silicon and Linux x86_64):**
+- **Homebrew (macOS Apple Silicon and Linux x86_64/arm64):**
   ```sh
   brew tap witty-terminal/tap
   brew install witty
