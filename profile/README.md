@@ -37,7 +37,7 @@
     <img src="https://img.shields.io/badge/License-MIT-34D399?style=flat" alt="MIT License">
   </p>
   <p>
-    <a href="https://witty-terminal.github.io/witty/"><strong>Website</strong></a> ·
+    <a href="https://witty-terminal.github.io/"><strong>Website</strong></a> ·
     <a href="https://github.com/witty-terminal/witty"><strong>witty</strong></a> ·
     <a href="https://github.com/witty-terminal/homebrew-tap"><strong>homebrew-tap</strong></a> ·
     <a href="https://github.com/witty-terminal/aur-package"><strong>aur-package</strong></a> ·
@@ -118,6 +118,8 @@ Linux, 0.51.1 on macOS), and Alacritty 0.16.1 (Linux):
 | [`witty-terminal/homebrew-tap`](https://github.com/witty-terminal/homebrew-tap) | Official Homebrew tap (`Formula/witty.rb`) and release verification | Active |
 | [`witty-terminal/aur-package`](https://github.com/witty-terminal/aur-package) | Arch Linux AUR definitions (`witty-bin` and `witty`) | Active |
 | [`witty-terminal/benchmarks`](https://github.com/witty-terminal/benchmarks) | Reproducible multi-OS terminal benchmark suite | Active |
+| [`witty-terminal/website`](https://github.com/witty-terminal/website) | Official Astro website and documentation source (`witty-terminal.github.io`) | Active |
+| [`witty-terminal/witty-terminal.github.io`](https://github.com/witty-terminal/witty-terminal.github.io) | GitHub Pages root portal deployment (`https://witty-terminal.github.io/`) | Active |
 | [`witty-terminal/.github`](https://github.com/witty-terminal/.github) | Organization profile, engineering standards, governance, and templates | Active |
 
 ## Governance and Community
