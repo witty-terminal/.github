@@ -8,17 +8,21 @@
 
 ## 1. Compiler, Backend, and Dependency Pinning
 
-1. **Pinned V and UI Revisions:**
-   - `witty` builds against the pinned V compiler commit, `vlang/vc` bootstrap snapshot, and
-     `vlang/ui` revision recorded in `.github/scripts/install-v.sh` and
-     `.github/scripts/install-ui.sh`, patched by `.github/scripts/patch-v.sh`.
-   - Source packaging (`aur-package/witty/PKGBUILD`) must match those exact pinned commits rather
-     than building against an unpinned rolling `vlang` package.
+1. **Unpatched Upstream V and Pinned Reproducibility:**
+   - `witty` builds against an unpatched upstream `vlang/v` compiler (`master >= 93c1c9df6b` /
+     `0.5.3+`) with zero global compiler patches.
+   - CI and reproducible releases use the pinned upstream `vlang/v` commit, `vlang/vc` bootstrap
+     snapshot, and `vlang/ui` revision recorded in `.github/scripts/install-v.sh` and
+     `.github/scripts/install-ui.sh`.
+   - Source packaging (`aur-package/witty/PKGBUILD`, `homebrew-tap`) reproduces those exact pinned
+     revisions (or a compatible unpatched upstream V release) and verifies single-source `VERSION`
+     and `v.mod` lockstep via `tools/build version`.
 2. **FastC vs C Backend Policy:**
-   - FastC supports fast incremental local development (`make fastc`) on supported platforms.
-   - Production Linux release builds set `WITTY_BACKEND=c` with `-Doptimize=ReleaseFast` and
-     `-Dstrip=true` because FastC currently panics on terminal input under optimized Linux builds.
-   - Tests, generators, and `make check` always run with `-b c`.
+   - FastC supports fast incremental local development (`make fastc` on macOS and default debug
+     builds on Linux and macOS).
+   - Release builds use `WITTY_BACKEND=c` (`make release`, `-Doptimize=ReleaseFast -Dstrip=true`)
+     for deterministic, portable C-backend optimization across platforms.
+   - `libwitty-vt`, `make check`, build generators, and `ci-test.sh` always run with `-b c`.
 
 ## 2. CI/CD Pinning and Security
 
@@ -55,7 +59,8 @@
 
 1. **Language:** All commits, pull requests, issues, code comments, and documentation must be
    written in clear, concise English.
-2. **Punctuation:** Do not use em-dashes in documentation, comments, or commit messages.
+2. **Punctuation:** Do not use em-dashes or en-dashes in documentation, comments, or commit
+   messages.
 3. **Formatting:** Follow `.editorconfig` (UTF-8, LF, tabs for `.v` and `Makefile`, 2 spaces for
    `.yml`, `.yaml`, `.json`, `.rb`, and max 100 columns for Markdown).
 4. **Linting:** MegaLinter runs with `APPLY_FIXES: none` across Markdown, YAML, JSON, Actions,
