@@ -48,7 +48,7 @@ jobs:
             test -s "$path" || { echo "::error::Missing or empty required file: $path"; exit 1; }
           done
 
-      - name: Verify 40-char Action SHA pinning, YAML syntax, and zero em-dashes
+      - name: Verify 40-char Action SHA pinning, YAML syntax, and zero em/en-dashes
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -72,7 +72,7 @@ jobs:
               if not isinstance(data, dict) or not data.get("name") or not data.get("body"):
                   raise SystemExit(f"Invalid issue template: {tmpl}")
 
-          em_dash_hits = []
+          dash_hits = []
           for path in sorted(Path(".").rglob("*")):
               if not path.is_file() or ".git" in path.parts:
                   continue
@@ -80,10 +80,10 @@ jobs:
                   content = path.read_text(encoding="utf-8")
               except UnicodeDecodeError:
                   continue
-              if "\u2014" in content:
-                  em_dash_hits.append(str(path))
-          if em_dash_hits:
-              raise SystemExit("Em-dash found in:\n" + "\n".join(em_dash_hits))
+              if "\u2014" in content or "\u2013" in content:
+                  dash_hits.append(str(path))
+          if dash_hits:
+              raise SystemExit("Em/en-dash found in:\n" + "\n".join(dash_hits))
 
-          print("All checks passed: required files, 40-char SHAs, YAML templates, zero em-dashes.")
+          print("All checks passed: required files, 40-char SHAs, YAML templates, zero em/en-dashes.")
           PY
