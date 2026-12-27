@@ -38,6 +38,7 @@
   </p>
   <p>
     <a href="https://witty-terminal.github.io/"><strong>Website</strong></a> ·
+    <a href="https://github.com/orgs/witty-terminal/projects/1"><strong>Roadmap</strong></a> ·
     <a href="https://github.com/witty-terminal/witty"><strong>witty</strong></a> ·
     <a href="https://github.com/witty-terminal/homebrew-tap"><strong>homebrew-tap</strong></a> ·
     <a href="https://github.com/witty-terminal/aur-package"><strong>aur-package</strong></a> ·
@@ -124,6 +125,8 @@ Linux, 0.51.1 on macOS), and Alacritty 0.16.1 (Linux):
 
 ## Governance and Community
 
+- **Roadmap:** Track active milestones, priorities, and planned work on the
+  [Witty Roadmap](https://github.com/orgs/witty-terminal/projects/1).
 - **Standards and Governance:** [Engineering Standards](../ENGINEERING_STANDARDS.md) ·
   [Governance](../GOVERNANCE.md) · [Contributing](../CONTRIBUTING.md)
 - **Community and Security:** [Security Policy](../SECURITY.md) ·

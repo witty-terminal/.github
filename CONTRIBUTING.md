@@ -4,10 +4,12 @@ Thank you for contributing to the `witty-terminal` ecosystem.
 
 ## Workflow
 
-1. Fork the target repository and create a topic branch from its default branch (`master` on
+1. Check the [Witty Roadmap](https://github.com/orgs/witty-terminal/projects/1) before opening
+   large pull requests so work is coordinated and duplicate effort is avoided.
+2. Fork the target repository and create a topic branch from its default branch (`master` on
    `witty-terminal/witty`, `main` on ecosystem repositories).
-2. Keep pull requests focused, in English, and free of unrelated formatting changes.
-3. Preserve original author attribution on commits.
+3. Keep pull requests focused, in English, and free of unrelated formatting changes.
+4. Preserve original author attribution on commits.
 
 ## Verification
 
