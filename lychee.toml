@@ -1,6 +1,7 @@
 # Link checking rules for witty-terminal/.github documentation.
 exclude = [
   '^https://witty-terminal\.github\.io/.*$',
+  '^https://github\.com/orgs/witty-terminal/projects/',
 ]
 
 timeout = 30
