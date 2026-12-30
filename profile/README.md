@@ -1,14 +1,14 @@
 <div align="center">
   <h1>Witty Terminal</h1>
   <p>
-    <strong>A fast, feature-rich, cross-platform terminal emulator written in V.</strong>
+    <strong>Built for humans and AI agents.</strong>
   </p>
   <p>
-    An independent, native GPU-accelerated terminal emulator built in
-    <a href="https://vlang.io"><strong>V</strong></a>, targeting
-    <strong>Metal</strong> on macOS and <strong>OpenGL 4.3</strong> on Linux and Windows,
-    with FastC incremental builds, SIMD-accelerated VT parsing, optional Ghostty config
-    compatibility, signed releases, and cross-platform distribution.
+    An independent, native, cross-platform terminal emulator and embeddable engine written in
+    <a href="https://vlang.io"><strong>V</strong></a>. GPU-accelerated daily driver on the desktop
+    (<strong>Metal</strong> on macOS, <strong>OpenGL 4.3</strong> on Linux and Windows, plus
+    native Wayland <code>wl_shm</code>), and a first-class headless runtime for autonomous agents
+    with <code>--headless</code>, <code>--agent</code>, structured screen diffs, and opt-in local MCP.
   </p>
   <p>
     <a href="https://github.com/witty-terminal/witty/actions/workflows/ci.yml">
@@ -65,21 +65,37 @@
 - **GitHub Releases:** Download prebuilt archives from
   [`witty-terminal/witty/releases`](https://github.com/witty-terminal/witty/releases).
 
-## Core Architecture
+## Built for Humans and AI Agents
 
-- **VT Core and Protocols:** DEC ANSI parser state machine, UTF-8 decoder, scrollback page list,
-  hyperlinks, semantic prompts, OSC 52 clipboard, Kitty keyboard protocol, and Kitty graphics
-  protocol including animations and Unicode placeholders.
+### For humans
+- **Native Desktop Rendering:** Metal backend on macOS arm64 (Display P3, triple-buffered swap
+  chain, precompiled `witty.metallib`), OpenGL 4.3 on Linux and Windows with custom GLSL shaders
+  via `glslang` and `spirv-cross`, and a native Wayland `wl_shm` software window backend
+  (`apprt/sw_wayland`).
+- **Fast VT Core and Protocols:** DEC ANSI parser state machine, UTF-8 decoder, scrollback page
+  list, hyperlinks, semantic prompts, OSC 52 clipboard, Kitty keyboard protocol, and Kitty graphics
+  protocol with animations and Unicode placeholders.
 - **SIMD Acceleration:** Native Highway and `simdutf` bridge accelerating UTF-8 decoding,
   escape sequence scanning, and Base64 decoding on native targets.
-- **GPU Renderers:** Metal backend on macOS (with Display P3, triple-buffered swap chain, and
-  precompiled `witty.metallib`) and OpenGL 4.3 backend on Linux and Windows with custom GLSL
-  shaders via `glslang` and `spirv-cross`.
-- **Font Discovery and Shaping:** FreeType + Fontconfig on Linux, CoreText on macOS, and HarfBuzz
-  text shaping.
-- **Configuration and CLI:** Ghostty-compatible config (`$XDG_CONFIG_HOME/witty/config.witty`
-  and themes), `+validate-config`, `+list-themes`, `+list-fonts`, `+list-keybinds`, `+show-face`,
-  and shell integration for Bash, Zsh, Fish, Elvish, and Nushell.
+- **Fonts, Config, and CLI:** FreeType + Fontconfig on Linux, CoreText on macOS, HarfBuzz text
+  shaping, Ghostty-compatible config (`$XDG_CONFIG_HOME/witty/config.witty` and themes),
+  `+validate-config`, `+list-themes`, `+list-fonts`, `+list-keybinds`, `+show-face`, and shell
+  integration for Bash, Zsh, Fish, Elvish, and Nushell.
+- **FastC Incremental Builds:** Native incremental compilation for quick local iteration alongside
+  signed multi-platform releases.
+
+### For AI agents and automation
+- **Headless and Machine-Readable Modes:** Run with `--headless` (no display server or GPU
+  window required) and `--agent` (structured JSON output with quiet logging).
+- **Session and Screen API:** Manage local headless sessions via `witty session` (`create`,
+  `wait`, `inspect`, `events`, `screenshot`, `close`) and read plain text, JSON snapshots, or
+  incremental diffs via `witty screen`.
+- **Opt-In Local MCP Server:** Connect coding agents directly over stdio with `witty mcp
+  [--session=<id>] [--allow-input]`. PTY input stays disabled unless `--allow-input` is passed.
+- **Display-Free Screenshots:** Render PNG captures without a desktop session using
+  `witty screenshot --output=<path.png> [--session=<id>]` or `--renderer=software`.
+- **Embeddable Engine (`libwitty-vt`):** C ABI (`witty/vt.h`) shipped as a shared library on
+  macOS, Linux, and Windows, plus a standalone WASM module.
 
 ## Measured Highlights
 
