@@ -38,10 +38,12 @@
   </p>
   <p>
     <a href="https://witty-terminal.github.io/"><strong>Website</strong></a> ·
-    <a href="https://github.com/orgs/witty-terminal/projects/1"><strong>Roadmap</strong></a> ·
+    <a href="https://github.com/witty-terminal/witty/blob/master/ROADMAP.md"><strong>Roadmap</strong></a> ·
+    <a href="https://github.com/orgs/witty-terminal/projects/1"><strong>Project Board</strong></a> ·
     <a href="https://github.com/witty-terminal/witty"><strong>witty</strong></a> ·
     <a href="https://github.com/witty-terminal/homebrew-tap"><strong>homebrew-tap</strong></a> ·
     <a href="https://github.com/witty-terminal/aur-package"><strong>aur-package</strong></a> ·
+    <a href="https://github.com/witty-terminal/scoop-bucket"><strong>scoop-bucket</strong></a> ·
     <a href="https://github.com/witty-terminal/benchmarks"><strong>benchmarks</strong></a> ·
     <a href="../ENGINEERING_STANDARDS.md"><strong>Standards</strong></a> ·
     <a href="../CONTRIBUTING.md"><strong>Contributing</strong></a> ·
@@ -62,6 +64,16 @@
   ```sh
   yay -S witty-bin
   ```
+- **Windows (WinGet):**
+  ```sh
+  winget install WittyTerminal.Witty
+  ```
+- **Windows (Scoop):**
+  ```sh
+  scoop bucket add witty https://github.com/witty-terminal/scoop-bucket
+  scoop install witty
+  ```
+- **MCP Registry:** `io.github.witty-terminal/witty-mcp` (`.mcpb` bundles attached to each release).
 - **GitHub Releases:** Download prebuilt archives from
   [`witty-terminal/witty/releases`](https://github.com/witty-terminal/witty/releases).
 
@@ -134,6 +146,7 @@ Linux, 0.51.1 on macOS), and Alacritty 0.16.1 (Linux):
 | [`witty-terminal/witty`](https://github.com/witty-terminal/witty) | Core terminal emulator, `libwitty-vt`, and build driver in V | Active |
 | [`witty-terminal/homebrew-tap`](https://github.com/witty-terminal/homebrew-tap) | Official Homebrew tap (`Formula/witty.rb`) and release verification | Active |
 | [`witty-terminal/aur-package`](https://github.com/witty-terminal/aur-package) | Arch Linux AUR definitions (`witty-bin` and `witty`) | Active |
+| [`witty-terminal/scoop-bucket`](https://github.com/witty-terminal/scoop-bucket) | Official Windows Scoop bucket (`bucket/witty.json`, currently `0.0.16`) | Active |
 | [`witty-terminal/benchmarks`](https://github.com/witty-terminal/benchmarks) | Reproducible multi-OS terminal benchmark suite | Active |
 | [`witty-terminal/website`](https://github.com/witty-terminal/website) | Official Astro website and documentation source (`witty-terminal.github.io`) | Active |
 | [`witty-terminal/witty-terminal.github.io`](https://github.com/witty-terminal/witty-terminal.github.io) | GitHub Pages root portal deployment (`https://witty-terminal.github.io/`) | Active |
@@ -141,8 +154,8 @@ Linux, 0.51.1 on macOS), and Alacritty 0.16.1 (Linux):
 
 ## Governance and Community
 
-- **Roadmap:** Track active milestones, priorities, and planned work on the
-  [Witty Roadmap](https://github.com/orgs/witty-terminal/projects/1).
+- **Roadmap:** Read the public [ROADMAP.md](https://github.com/witty-terminal/witty/blob/master/ROADMAP.md)
+  or track live status on the [Witty Roadmap project board](https://github.com/orgs/witty-terminal/projects/1).
 - **Standards and Governance:** [Engineering Standards](../ENGINEERING_STANDARDS.md) ·
   [Governance](../GOVERNANCE.md) · [Contributing](../CONTRIBUTING.md)
 - **Community and Security:** [Security Policy](../SECURITY.md) ·
